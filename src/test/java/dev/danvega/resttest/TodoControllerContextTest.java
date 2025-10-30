@@ -14,14 +14,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-/*
-    ✅ Loads the full Spring application context (all beans, services, repositories)
-    ✅ Executes real business logic (your service really calls JSONPlaceholder)
-    ✅ Uses real dependencies (RestClient, ObjectMapper, etc.)
-    ❌ NO actual web server (no Tomcat/Jetty/Undertow running)
-    ❌ NO real HTTP (uses mock request/response internally)
-    ❌ NO network port (not listening on 8080 or any port)
- */
 @SpringBootTest // Full Spring context, but NO server by default
 public class TodoControllerContextTest {
 

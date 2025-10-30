@@ -1,9 +1,5 @@
 package dev.danvega.resttest;
 
-/*
- Same as 2 but now we have mock mvc support
- */
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -11,14 +11,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-/*
- * 2: Controller delegates to a service
- * We need to mock the service, but we aren't bringing in Spring
- *   - Testing controller logic in complete isolation
- *   - Fastest possible tests
- *   - Don't need Spring features (validation, security, filters)
- *   - Want to mock all dependencies
- */
 public class TodoControllerMockTest {
 
     RestTestClient client;

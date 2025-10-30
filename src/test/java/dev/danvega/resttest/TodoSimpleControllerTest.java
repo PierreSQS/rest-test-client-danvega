@@ -10,13 +10,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/*
- *  1: Bind to Controller - Pure Unit Testing
- *   - Testing controller logic in complete isolation
- *   - Fastest possible tests
- *   - Don't need Spring features (validation, security, filters)
- *   - Want to mock all dependencies
- */
 public class TodoSimpleControllerTest {
 
     RestTestClient client;
