@@ -11,13 +11,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-public class TodoControllerMockTest {
+class TodoControllerMockTest {
 
     RestTestClient client;
     TodoService todoService;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         // we have to mock this, no mockbean available because spring is not involved
         todoService = Mockito.mock(TodoService.class);
         when(todoService.findAll()).thenReturn(
@@ -27,7 +27,7 @@ public class TodoControllerMockTest {
     }
 
     @Test
-    public void findAllTodos() {
+    void findAllTodos() {
         List<Todo> todos = client.get()
                 .uri("/api/todos/")
                 .exchange()
@@ -36,8 +36,9 @@ public class TodoControllerMockTest {
                 .returnResult()
                 .getResponseBody();
 
+        assert todos != null;
         assertEquals(1, todos.size());
-        assertEquals("First Todo", todos.get(0).title());
+        assertEquals("First Todo", todos.getFirst().title());
     }
 
 

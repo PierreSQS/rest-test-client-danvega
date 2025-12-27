@@ -10,17 +10,17 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class TodoSimpleControllerTest {
+class TodoSimpleControllerTest {
 
     RestTestClient client;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         client = RestTestClient.bindToController(new TodoSimpleController()).build();
     }
 
     @Test
-    public void findAllTodos() {
+    void findAllTodos() {
         List<Todo> todos = client.get()
                 .uri("/api/todos/simple/")
                 .exchange()
@@ -29,12 +29,13 @@ public class TodoSimpleControllerTest {
                 .returnResult()
                 .getResponseBody();
 
+        assert todos != null;
         assertEquals(1, todos.size());
-        assertEquals("First Todo", todos.get(0).title());
+        assertEquals("First Todo", todos.getFirst().title());
     }
 
     @Test
-    public void findTodoById() {
+    void findTodoById() {
         var todo = new Todo(1L, 1L, "First Todo", true);
         client.get()
                 .uri("/api/todos/simple/1")
@@ -43,6 +44,7 @@ public class TodoSimpleControllerTest {
                 .expectBody(Todo.class)
                 .isEqualTo(todo)
                 .value( t -> { // check values
+                    assert t != null;
                     assertEquals(1L,t.id());
                     assertEquals(1L,t.userId());
                     assertEquals("First Todo",t.title());
@@ -54,13 +56,14 @@ public class TodoSimpleControllerTest {
      * Using AssertJ Assertions
      */
     @Test
-    public void findTodoByIdAssertJ() {
+    void findTodoByIdAssertJ() {
         client.get()
                 .uri("/api/todos/simple/1")
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody(Todo.class)
                 .value(todo -> {
+                    assert todo != null;
                     assertThat(todo.id()).isEqualTo(1L);
                     assertThat(todo.title()).isEqualTo("First Todo");
                     assertThat(todo.completed()).isTrue();
@@ -71,7 +74,7 @@ public class TodoSimpleControllerTest {
      * Using JsonPath: No Type Parameter needed
      */
     @Test
-    public void findTodoByIJsonPath() {
+    void findTodoByIJsonPath() {
         client.get()
                 .uri("/api/todos/simple/1")
                 .exchange()

@@ -4,7 +4,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.ApplicationContext;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.web.context.WebApplicationContext;
@@ -12,10 +11,9 @@ import org.springframework.web.context.WebApplicationContext;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.when;
 
 @SpringBootTest // Full Spring context, but NO server by default
-public class TodoControllerContextTest {
+class TodoControllerContextTest {
 
     @Autowired
     private WebApplicationContext context;
@@ -25,7 +23,7 @@ public class TodoControllerContextTest {
     private TodoService todoService;
 
     @BeforeEach
-    public void setup(WebApplicationContext context) {
+    void setup(WebApplicationContext context) {
         client = RestTestClient.bindToApplicationContext(context).build();
     }
 
@@ -39,8 +37,9 @@ public class TodoControllerContextTest {
                 .returnResult()
                 .getResponseBody();
 
+        assert todos != null;
         assertEquals(200, todos.size());
-        assertEquals("delectus aut autem", todos.get(0).title());
+        assertEquals("delectus aut autem", todos.getFirst().title());
     }
 
 

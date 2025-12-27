@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
 @WebMvcTest(TodoController.class)  // ← This creates a Spring context!
-public class TodoControllerMockMvcTest {
+class TodoControllerMockMvcTest {
 
     @Autowired
     MockMvc mockMvc;
@@ -26,7 +26,7 @@ public class TodoControllerMockMvcTest {
     RestTestClient client;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         client = RestTestClient.bindTo(mockMvc).build();
     }
 
@@ -44,16 +44,17 @@ public class TodoControllerMockMvcTest {
                 .returnResult()
                 .getResponseBody();
 
+        assert todos != null;
         assertEquals(1, todos.size());
-        assertEquals("First Todo", todos.get(0).title());
+        assertEquals("First Todo", todos.getFirst().title());
     }
 
     @Test
     void shouldValidateInput() {
-        RestTestClient client = RestTestClient.bindTo(mockMvc).build();
+        RestTestClient restTestClient = RestTestClient.bindTo(mockMvc).build();
 
         // Test validation - empty title should fail
-        client.post().uri("/api/todos/")
+        restTestClient.post().uri("/api/todos/")
                 .body(new Todo(null, null, "", false))
                 .exchange()
                 .expectStatus().isBadRequest();

@@ -21,7 +21,8 @@ public class TodoService {
         return restClient.get()
                 .uri("/todos")
                 .retrieve()
-                .body(new ParameterizedTypeReference<List<Todo>>() {});
+                .body(new ParameterizedTypeReference<>() {
+                });
     }
 
     public Todo findById(Long id) {

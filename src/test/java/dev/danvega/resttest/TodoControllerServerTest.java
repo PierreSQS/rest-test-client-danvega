@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
 import java.util.List;
@@ -13,7 +12,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-public class TodoControllerServerTest {
+class TodoControllerServerTest {
 
     @LocalServerPort
     private int port;
@@ -21,7 +20,7 @@ public class TodoControllerServerTest {
     private RestTestClient client;
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         client = RestTestClient.bindToServer()
                 .baseUrl("http://localhost:" + port)
                 .build();
@@ -37,9 +36,10 @@ public class TodoControllerServerTest {
                 .returnResult()
                 .getResponseBody();
 
+        assert todos != null;
         assertEquals(200, todos.size());
-        assertEquals("delectus aut autem", todos.get(0).title());
-        assertFalse(todos.get(0).completed());
+        assertEquals("delectus aut autem", todos.getFirst().title());
+        assertFalse(todos.getFirst().completed());
     }
 
     @Test
@@ -50,6 +50,7 @@ public class TodoControllerServerTest {
                 .expectStatus().isOk()
                 .expectBody(Todo.class)
                 .value(todo -> {
+                    assert todo != null;
                     assertEquals(1L, todo.id());
                     assertEquals("delectus aut autem", todo.title());
                     assertFalse(todo.completed());

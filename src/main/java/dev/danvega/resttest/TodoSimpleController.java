@@ -18,7 +18,7 @@ public class TodoSimpleController {
 
     @GetMapping("/{id}")
     public Todo findById(@PathVariable Long id) {
-        return new Todo(1L, 1L, "First Todo", true);
+        return new Todo(id, 1L, "Todo "+id, true);
     }
 
 }
