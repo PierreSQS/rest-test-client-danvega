@@ -31,12 +31,12 @@ class TodoSimpleControllerTest {
 
         assert todos != null;
         assertEquals(1, todos.size());
-        assertEquals("First Todo", todos.getFirst().title());
+        assertEquals("Todo 1", todos.getFirst().title());
     }
 
     @Test
     void findTodoById() {
-        var todo = new Todo(1L, 1L, "First Todo", true);
+        var todo = new Todo(1L, 1L, "Todo 1", true);
         client.get()
                 .uri("/api/todos/simple/1")
                 .exchange()
@@ -47,7 +47,7 @@ class TodoSimpleControllerTest {
                     assert t != null;
                     assertEquals(1L,t.id());
                     assertEquals(1L,t.userId());
-                    assertEquals("First Todo",t.title());
+                    assertEquals("Todo 1",t.title());
                     assertEquals(true,t.completed());
                 });
     }
@@ -65,7 +65,7 @@ class TodoSimpleControllerTest {
                 .value(todo -> {
                     assert todo != null;
                     assertThat(todo.id()).isEqualTo(1L);
-                    assertThat(todo.title()).isEqualTo("First Todo");
+                    assertThat(todo.title()).isEqualTo("Todo 1");
                     assertThat(todo.completed()).isTrue();
                 });
     }
@@ -82,7 +82,7 @@ class TodoSimpleControllerTest {
                 .expectBody()  // No type parameter needed
                 .jsonPath("$.id").isEqualTo(1)
                 .jsonPath("$.userId").isEqualTo(1L)
-                .jsonPath("$.title").isEqualTo("First Todo")
+                .jsonPath("$.title").isEqualTo("Todo 1")
                 .jsonPath("$.completed").isEqualTo(true);
     }
 
