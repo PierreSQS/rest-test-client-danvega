@@ -11,8 +11,8 @@ public class TodoService {
 
     private final RestClient restClient;
 
-    public TodoService(RestClient.Builder builder) {
-        this.restClient = builder
+    public TodoService() {
+        this.restClient = RestClient.builder()
                 .baseUrl("https://jsonplaceholder.typicode.com")
                 .build();
     }
